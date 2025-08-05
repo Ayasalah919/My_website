@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>البرامج الحسابية</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #ffe6f0;
+      text-align: center;
+      padding: 20px;
+    }
+    nav {
+      background-color: #fff0f5;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #d63384;
+      font-weight: bold;
+    }
+    h1, h2 {
+      color: #d63384;
+    }
+    section {
+      background-color: #fff0f5;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 200px;
+    }
+    button {
+      background-color: #ff66b2;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e60073;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- روابط التنقل -->
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عني</a>
+    <a href="contact.html">تواصل</a>
+    <a href="programs.html">البرامج</a>
+  </nav>
+
+  <h1>البرامج الحسابية</h1>
+
+  <!-- مساحة الدائرة -->
+  <section>
+    <h2>حساب مساحة دائرة</h2>
+    <input type="number" id="radius" placeholder="ادخل نصف القطر">
+    <button onclick="calcCircleArea()">احسب المساحة</button>
+    <p id="circleResult"></p>
+  </section>
+
+  <!-- حجم اسطوانة -->
+  <section>
+    <h2>حساب حجم اسطوانة</h2>
+    <input type="number" id="cylRadius" placeholder="نصف القطر">
+    <input type="number" id="cylHeight" placeholder="الارتفاع">
+    <button onclick="calcCylinderVolume()">احسب الحجم</button>
+    <p id="cylResult"></p>
+  </section>
+
+  <!-- حل معادلة من الدرجة الثانية -->
+  <section>
+    <h2>حل معادلة من الدرجة الثانية</h2>
+    <p>شكل المعادلة: ax² + bx + c = 0</p>
+    <input type="number" id="a" placeholder="a">
+    <input type="number" id="b" placeholder="b">
+    <input type="number" id="c" placeholder="c">
+    <button onclick="solveQuadratic()">احسب الجذور</button>
+    <p id="quadResult"></p>
+  </section>
+
+  <script>
+    function calcCircleArea() {
+      const r = parseFloat(document.getElementById('radius').value);
+      if (isNaN(r)) {
+        document.getElementById('circleResult').innerText = "يرجى إدخال نصف القطر";
+        return;
+      }
+      const area = Math.PI * r * r;
+      document.getElementById('circleResult').innerText = `المساحة = ${area.toFixed(2)}`;
+    }
+
+    function calcCylinderVolume() {
+      const r = parseFloat(document.getElementById('cylRadius').value);
+      const h = parseFloat(document.getElementById('cylHeight').value);
+      if (isNaN(r) || isNaN(h)) {
+        document.getElementById('cylResult').innerText = "يرجى إدخال نصف القطر والارتفاع";
+        return;
+      }
+      const volume = Math.PI * r * r * h;
+      document.getElementById('cylResult').innerText = `الحجم = ${volume.toFixed(2)}`;
+    }
+
+    function solveQuadratic() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const c = parseFloat(document.getElementById('c').value);
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        document.getElementById('quadResult').innerText = "يرجى إدخال قيم a و b و c";
+        return;
+      }
+      const delta = b * b - 4 * a * c;
+      if (delta > 0) {
+        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        document.getElementById('quadResult').innerText = `جذران حقيقيان: x1 = ${x1.toFixed(2)}, x2 = ${x2.toFixed(2)}`;
+      } else if (delta === 0) {
+        const x = -b / (2 * a);
+        document.getElementById('quadResult').innerText = `جذر مكرر: x = ${x.toFixed(2)}`;
+      } else {
+        document.getElementById('quadResult').innerText = "لا توجد جذور حقيقية (Δ < 0)";
+      }
+    }
+  </script>
+
+</body>
+</html>
